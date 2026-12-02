@@ -15,4 +15,5 @@ package mcp
 var Excluded = map[string]string{
 	"RateLimit":       "internal observability; not a callable tool — surfaced via the host application's MCP middleware",
 	"WaitForCooldown": "blocking helper; not appropriate as a one-shot agent tool",
+	"AuthSnapshot":    "auth-only helper: returns the Bearer token for the host to persist, which an agent must never see",
 }
