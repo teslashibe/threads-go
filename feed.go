@@ -99,9 +99,9 @@ func (c *Client) HomeTimeline(ctx context.Context, count int, cursor string) (Po
 // parseThreadFeed decodes the standard {threads, next_max_id} response shape.
 func parseThreadFeed(body []byte) (PostPage, error) {
 	var resp struct {
-		Threads    []threadPayload `json:"threads"`
-		NextMaxID  json.RawMessage `json:"next_max_id"`
-		Status     string          `json:"status"`
+		Threads   []threadPayload `json:"threads"`
+		NextMaxID json.RawMessage `json:"next_max_id"`
+		Status    string          `json:"status"`
 	}
 	if err := json.Unmarshal(body, &resp); err != nil {
 		return PostPage{}, fmt.Errorf("%w: decoding feed: %v", ErrRequestFailed, err)

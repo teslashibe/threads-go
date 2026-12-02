@@ -9,11 +9,11 @@ import (
 // Checkpoint is a serialisable position in a paginated read iteration.
 // Save it between runs and pass it to WithCheckpoint to resume.
 type Checkpoint struct {
-	Cursor      string    `json:"cursor,omitempty"`
-	LastPostID  string    `json:"lastPostId,omitempty"`
-	PostsSeen   int       `json:"postsSeen"`
-	CreatedAt   time.Time `json:"createdAt"`
-	Subject     string    `json:"subject,omitempty"` // userID, hashtag, etc.
+	Cursor     string    `json:"cursor,omitempty"`
+	LastPostID string    `json:"lastPostId,omitempty"`
+	PostsSeen  int       `json:"postsSeen"`
+	CreatedAt  time.Time `json:"createdAt"`
+	Subject    string    `json:"subject,omitempty"` // userID, hashtag, etc.
 }
 
 // Marshal serialises a Checkpoint to JSON bytes.
@@ -30,18 +30,18 @@ func UnmarshalCheckpoint(data []byte) (Checkpoint, error) {
 // Use the factory functions: NewUserThreadsIterator, NewUserRepliesIterator,
 // NewLikedPostsIterator, NewHashtagIterator, NewSearchPostsIterator.
 type PostIterator struct {
-	client    *Client
-	fetchFn   func(ctx context.Context, cursor string) (PostPage, error)
-	cursor    string
-	lastID    string
-	seen      int
-	maxPosts  int
-	stopAtID  string
-	subject   string
-	page      []Post
-	threads   []Thread
-	done      bool
-	err       error
+	client   *Client
+	fetchFn  func(ctx context.Context, cursor string) (PostPage, error)
+	cursor   string
+	lastID   string
+	seen     int
+	maxPosts int
+	stopAtID string
+	subject  string
+	page     []Post
+	threads  []Thread
+	done     bool
+	err      error
 }
 
 // IteratorOption configures a PostIterator.
@@ -250,16 +250,16 @@ func NewHomeTimelineIterator(c *Client, pageSize int, opts ...IteratorOption) *P
 
 // UserIterator walks through paginated user results (followers, following).
 type UserIterator struct {
-	client    *Client
-	fetchFn   func(ctx context.Context, cursor string) (UserPage, error)
-	cursor    string
-	lastID    string
-	seen      int
-	maxUsers  int
-	subject   string
-	page      []User
-	done      bool
-	err       error
+	client   *Client
+	fetchFn  func(ctx context.Context, cursor string) (UserPage, error)
+	cursor   string
+	lastID   string
+	seen     int
+	maxUsers int
+	subject  string
+	page     []User
+	done     bool
+	err      error
 }
 
 // UserIteratorOption configures a UserIterator.

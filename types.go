@@ -33,28 +33,28 @@ type Auth struct {
 // User represents a Threads / Instagram user profile. Fields populated
 // vary by source endpoint (search vs. profile vs. /accounts/current_user).
 type User struct {
-	ID                       string   `json:"id"`                            // pk / strong_id__: numeric user ID
-	FBID                     string   `json:"fbid,omitempty"`                // fbid_v2: Meta-level user ID
-	Username                 string   `json:"username"`                      // @handle (no @ prefix)
-	FullName                 string   `json:"fullName"`                      // display name
-	Biography                string   `json:"biography,omitempty"`           // text_app_biography concatenation
-	IsPrivate                bool     `json:"isPrivate"`                     // private profile
-	IsVerified               bool     `json:"isVerified"`                    // verified badge
-	ProfilePicURL            string   `json:"profilePicUrl,omitempty"`       // profile_pic_url
-	HDProfilePicURL          string   `json:"hdProfilePicUrl,omitempty"`     // hd_profile_pic_url_info.url
-	HDProfilePicVersions     []Image  `json:"hdProfilePicVersions,omitempty"` // multiple sizes
-	FollowerCount            int      `json:"followerCount"`                 // follower_count
-	FollowingCount           int      `json:"followingCount"`                // following_count
-	MediaCount               int      `json:"mediaCount,omitempty"`          // total media posts
-	HasNMEBadge              bool     `json:"hasNmeBadge,omitempty"`
-	ShowFBLinkOnProfile      bool     `json:"showFbLinkOnProfile,omitempty"`
-	ThirdPartyDownloads      int      `json:"thirdPartyDownloadsEnabled,omitempty"`
-	TextAppLowLike           bool     `json:"textAppIsLowLike,omitempty"`
-	FeedPostReshareDisabled  bool     `json:"feedPostReshareDisabled,omitempty"`
-	EligibleForActivBadge    bool     `json:"eligibleForTextAppActivationBadge,omitempty"`
-	HideActivBadgeOnTextApp  bool     `json:"hideTextAppActivationBadgeOnTextApp,omitempty"`
-	BiographyLinks           []string `json:"biographyLinks,omitempty"`
-	ExternalURL              string   `json:"externalUrl,omitempty"`
+	ID                      string   `json:"id"`                             // pk / strong_id__: numeric user ID
+	FBID                    string   `json:"fbid,omitempty"`                 // fbid_v2: Meta-level user ID
+	Username                string   `json:"username"`                       // @handle (no @ prefix)
+	FullName                string   `json:"fullName"`                       // display name
+	Biography               string   `json:"biography,omitempty"`            // text_app_biography concatenation
+	IsPrivate               bool     `json:"isPrivate"`                      // private profile
+	IsVerified              bool     `json:"isVerified"`                     // verified badge
+	ProfilePicURL           string   `json:"profilePicUrl,omitempty"`        // profile_pic_url
+	HDProfilePicURL         string   `json:"hdProfilePicUrl,omitempty"`      // hd_profile_pic_url_info.url
+	HDProfilePicVersions    []Image  `json:"hdProfilePicVersions,omitempty"` // multiple sizes
+	FollowerCount           int      `json:"followerCount"`                  // follower_count
+	FollowingCount          int      `json:"followingCount"`                 // following_count
+	MediaCount              int      `json:"mediaCount,omitempty"`           // total media posts
+	HasNMEBadge             bool     `json:"hasNmeBadge,omitempty"`
+	ShowFBLinkOnProfile     bool     `json:"showFbLinkOnProfile,omitempty"`
+	ThirdPartyDownloads     int      `json:"thirdPartyDownloadsEnabled,omitempty"`
+	TextAppLowLike          bool     `json:"textAppIsLowLike,omitempty"`
+	FeedPostReshareDisabled bool     `json:"feedPostReshareDisabled,omitempty"`
+	EligibleForActivBadge   bool     `json:"eligibleForTextAppActivationBadge,omitempty"`
+	HideActivBadgeOnTextApp bool     `json:"hideTextAppActivationBadgeOnTextApp,omitempty"`
+	BiographyLinks          []string `json:"biographyLinks,omitempty"`
+	ExternalURL             string   `json:"externalUrl,omitempty"`
 }
 
 // Image is a single sized profile picture / media variant.
@@ -66,33 +66,33 @@ type Image struct {
 
 // Post represents a single Threads post (alias: thread item / media).
 type Post struct {
-	ID                 string    `json:"id"`                            // pk / strong_id__: numeric post ID
-	FBID               string    `json:"fbid,omitempty"`                // Meta-level post ID
-	Code               string    `json:"code"`                          // base64 short code, used in URL
-	TakenAt            time.Time `json:"takenAt"`                       // post creation timestamp
-	MediaType          int       `json:"mediaType"`                     // 19=text, 1=photo, 2=video, 8=carousel
-	ProductType        string    `json:"productType,omitempty"`         // typically "text_post"
-	LikeCount          int       `json:"likeCount"`
-	ReplyCount         int       `json:"replyCount,omitempty"`          // text_post_app_info.direct_reply_count
-	RepostCount        int       `json:"repostCount,omitempty"`         // text_post_app_info.repost_count
-	QuoteCount         int       `json:"quoteCount,omitempty"`          // text_post_app_info.quote_count
-	Text               string    `json:"text"`                          // caption.text
-	User               User      `json:"user"`                          // author (partial)
-	HasLiked           bool      `json:"hasLiked"`                      // viewer's own like
-	CanReshare         bool      `json:"canReshare,omitempty"`
-	CanReply           bool      `json:"canReply,omitempty"`
-	IsReplyToAuthor    bool      `json:"isReplyToAuthor,omitempty"`     // is_reply_to_author of root
-	Permalink          string    `json:"permalink,omitempty"`           // canonical https://threads.com/...
-	OriginalWidth      int       `json:"originalWidth,omitempty"`
-	OriginalHeight     int       `json:"originalHeight,omitempty"`
-	ImageVersions      []Image   `json:"imageVersions,omitempty"`       // image_versions2.candidates
-	VideoVersions      []Video   `json:"videoVersions,omitempty"`       // video_versions
-	CarouselMedia      []Post    `json:"carouselMedia,omitempty"`       // for media_type 8
-	QuotedPost         *Post     `json:"quotedPost,omitempty"`          // text_post_app_info.share_info.quoted_post
-	RepostedPost       *Post     `json:"repostedPost,omitempty"`        // text_post_app_info.share_info.reposted_post
-	LinkPreview        *LinkPreview `json:"linkPreview,omitempty"`      // text_post_app_info.link_preview_attachment
-	CaptionEdited      bool      `json:"captionEdited,omitempty"`
-	OrganicTracking    string    `json:"organicTrackingToken,omitempty"`
+	ID              string       `json:"id"`                    // pk / strong_id__: numeric post ID
+	FBID            string       `json:"fbid,omitempty"`        // Meta-level post ID
+	Code            string       `json:"code"`                  // base64 short code, used in URL
+	TakenAt         time.Time    `json:"takenAt"`               // post creation timestamp
+	MediaType       int          `json:"mediaType"`             // 19=text, 1=photo, 2=video, 8=carousel
+	ProductType     string       `json:"productType,omitempty"` // typically "text_post"
+	LikeCount       int          `json:"likeCount"`
+	ReplyCount      int          `json:"replyCount,omitempty"`  // text_post_app_info.direct_reply_count
+	RepostCount     int          `json:"repostCount,omitempty"` // text_post_app_info.repost_count
+	QuoteCount      int          `json:"quoteCount,omitempty"`  // text_post_app_info.quote_count
+	Text            string       `json:"text"`                  // caption.text
+	User            User         `json:"user"`                  // author (partial)
+	HasLiked        bool         `json:"hasLiked"`              // viewer's own like
+	CanReshare      bool         `json:"canReshare,omitempty"`
+	CanReply        bool         `json:"canReply,omitempty"`
+	IsReplyToAuthor bool         `json:"isReplyToAuthor,omitempty"` // is_reply_to_author of root
+	Permalink       string       `json:"permalink,omitempty"`       // canonical https://threads.com/...
+	OriginalWidth   int          `json:"originalWidth,omitempty"`
+	OriginalHeight  int          `json:"originalHeight,omitempty"`
+	ImageVersions   []Image      `json:"imageVersions,omitempty"` // image_versions2.candidates
+	VideoVersions   []Video      `json:"videoVersions,omitempty"` // video_versions
+	CarouselMedia   []Post       `json:"carouselMedia,omitempty"` // for media_type 8
+	QuotedPost      *Post        `json:"quotedPost,omitempty"`    // text_post_app_info.share_info.quoted_post
+	RepostedPost    *Post        `json:"repostedPost,omitempty"`  // text_post_app_info.share_info.reposted_post
+	LinkPreview     *LinkPreview `json:"linkPreview,omitempty"`   // text_post_app_info.link_preview_attachment
+	CaptionEdited   bool         `json:"captionEdited,omitempty"`
+	OrganicTracking string       `json:"organicTrackingToken,omitempty"`
 }
 
 // Video is a single video rendition.
@@ -105,10 +105,10 @@ type Video struct {
 
 // LinkPreview is a link card attached to a post.
 type LinkPreview struct {
-	URL         string `json:"url"`
-	DisplayURL  string `json:"displayUrl,omitempty"`
-	Title       string `json:"title,omitempty"`
-	ImageURL    string `json:"imageUrl,omitempty"`
+	URL        string `json:"url"`
+	DisplayURL string `json:"displayUrl,omitempty"`
+	Title      string `json:"title,omitempty"`
+	ImageURL   string `json:"imageUrl,omitempty"`
 }
 
 // Thread groups one or more posts together (a chain of thread items).
@@ -138,30 +138,30 @@ type UserPage struct {
 // It contains the focal post (in ContainingThread), top-level replies,
 // sibling threads, and a downward cursor for paginating replies.
 type ThreadContext struct {
-	TargetPostID                 string   `json:"targetPostId"`
-	ContainingThread             Thread   `json:"containingThread"`
-	ReplyThreads                 []Thread `json:"replyThreads"`
-	SiblingThreads               []Thread `json:"siblingThreads,omitempty"`
-	DownwardCursor               string   `json:"downwardCursor,omitempty"`
-	DownwardsThreadWillContinue  bool     `json:"downwardsThreadWillContinue"`
-	IsSubscribedToTargetPost     bool     `json:"isSubscribedToTargetPost"`
-	IsAuthorOfRootPost           bool     `json:"isAuthorOfRootPost"`
+	TargetPostID                string   `json:"targetPostId"`
+	ContainingThread            Thread   `json:"containingThread"`
+	ReplyThreads                []Thread `json:"replyThreads"`
+	SiblingThreads              []Thread `json:"siblingThreads,omitempty"`
+	DownwardCursor              string   `json:"downwardCursor,omitempty"`
+	DownwardsThreadWillContinue bool     `json:"downwardsThreadWillContinue"`
+	IsSubscribedToTargetPost    bool     `json:"isSubscribedToTargetPost"`
+	IsAuthorOfRootPost          bool     `json:"isAuthorOfRootPost"`
 }
 
 // FriendshipStatus describes the relationship between the viewer and a
 // target user, as returned by /friendships/show/{id}/.
 type FriendshipStatus struct {
-	UserID                  string `json:"userId,omitempty"`
-	Following               bool   `json:"following"`
-	FollowedBy              bool   `json:"followedBy"`
-	Blocking                bool   `json:"blocking"`
-	Muting                  bool   `json:"muting"`
-	IsPrivate               bool   `json:"isPrivate"`
-	IsRestricted            bool   `json:"isRestricted"`
-	IsBestie                bool   `json:"isBestie"`
-	OutgoingRequest         bool   `json:"outgoingRequest"`
-	IncomingRequest         bool   `json:"incomingRequest"`
-	IsFeedFavorite          bool   `json:"isFeedFavorite,omitempty"`
+	UserID          string `json:"userId,omitempty"`
+	Following       bool   `json:"following"`
+	FollowedBy      bool   `json:"followedBy"`
+	Blocking        bool   `json:"blocking"`
+	Muting          bool   `json:"muting"`
+	IsPrivate       bool   `json:"isPrivate"`
+	IsRestricted    bool   `json:"isRestricted"`
+	IsBestie        bool   `json:"isBestie"`
+	OutgoingRequest bool   `json:"outgoingRequest"`
+	IncomingRequest bool   `json:"incomingRequest"`
+	IsFeedFavorite  bool   `json:"isFeedFavorite,omitempty"`
 }
 
 // Hashtag represents a Threads hashtag with engagement counts.
@@ -187,9 +187,9 @@ type HashtagFeed struct {
 
 // Notification represents a single entry from the user's inbox.
 type Notification struct {
-	StoryType  int             `json:"storyType,omitempty"`
-	Timestamp  time.Time       `json:"timestamp,omitempty"`
-	Args       json.RawMessage `json:"args,omitempty"` // structure varies by story_type
+	StoryType int             `json:"storyType,omitempty"`
+	Timestamp time.Time       `json:"timestamp,omitempty"`
+	Args      json.RawMessage `json:"args,omitempty"` // structure varies by story_type
 }
 
 // NotificationPage is one page of notifications.
@@ -248,12 +248,12 @@ type RateLimitState struct {
 type PostOption func(*postOptions)
 
 type postOptions struct {
-	mediaIDs       []string
-	imagePaths     []string // local image files to upload, then attach
-	replyToID      string
-	quotePostID    string
-	replyControl   string // "everyone" | "accounts_you_follow" | "mentioned_only"
-	publishMode    string // "text_post" (default) | other future modes
+	mediaIDs     []string
+	imagePaths   []string // local image files to upload, then attach
+	replyToID    string
+	quotePostID  string
+	replyControl string // "everyone" | "accounts_you_follow" | "mentioned_only"
+	publishMode  string // "text_post" (default) | other future modes
 }
 
 // WithReplyTo configures CreatePost to reply to a given post ID.

@@ -1,8 +1,9 @@
 // Example: fetch the authenticated user's profile and look up @zuck.
 //
 // Required env vars:
-//   THREADS_SESSIONID, THREADS_CSRFTOKEN, THREADS_DS_USER_ID,
-//   THREADS_MID, THREADS_IG_DID
+//
+//	THREADS_SESSIONID, THREADS_CSRFTOKEN, THREADS_DS_USER_ID,
+//	THREADS_MID, THREADS_IG_DID
 package main
 
 import (
