@@ -36,11 +36,11 @@ func (c *Client) GetThreadReplies(ctx context.Context, postID string, count int,
 		return nil, err
 	}
 	var resp struct {
-		TargetPostID                string          `json:"target_post_id"`
-		ContainingThread            threadPayload   `json:"containing_thread"`
-		ReplyThreads                []threadPayload `json:"reply_threads"`
-		SiblingThreads              []threadPayload `json:"sibling_threads"`
-		PagingTokens                struct {
+		TargetPostID     string          `json:"target_post_id"`
+		ContainingThread threadPayload   `json:"containing_thread"`
+		ReplyThreads     []threadPayload `json:"reply_threads"`
+		SiblingThreads   []threadPayload `json:"sibling_threads"`
+		PagingTokens     struct {
 			Downwards string `json:"downwards"`
 		} `json:"paging_tokens"`
 		DownwardsThreadWillContinue bool `json:"downwards_thread_will_continue"`

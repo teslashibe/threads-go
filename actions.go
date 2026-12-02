@@ -13,8 +13,8 @@ func (c *Client) Like(ctx context.Context, postID string) error {
 		return fmt.Errorf("%w: postID must not be empty", ErrInvalidParams)
 	}
 	body, err := c.writeSignedPOST(ctx, "/api/v1/media/"+postID+"/like/", map[string]interface{}{
-		"media_id":          postID,
-		"container_module":  "threads_post_view",
+		"media_id":         postID,
+		"container_module": "threads_post_view",
 	})
 	if err != nil {
 		return err

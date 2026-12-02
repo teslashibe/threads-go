@@ -35,11 +35,11 @@ func (c *Client) RecommendedUsers(ctx context.Context, count int) (UserPage, err
 		count = 30
 	}
 	params := url.Values{
-		"phone_id":           []string{c.auth.DeviceID},
-		"module":             []string{"discover_people"},
-		"paginate":           []string{"true"},
-		"max_id":             []string{""},
-		"count":              []string{strconv.Itoa(count)},
+		"phone_id": []string{c.auth.DeviceID},
+		"module":   []string{"discover_people"},
+		"paginate": []string{"true"},
+		"max_id":   []string{""},
+		"count":    []string{strconv.Itoa(count)},
 	}
 	body, err := c.writeGET(ctx, "/api/v1/text_feed/recommended_users/", params)
 	if err != nil {

@@ -4,15 +4,18 @@
 // Threads API using session cookies from the environment.
 //
 // Required env vars:
-//   THREADS_SESSIONID, THREADS_CSRFTOKEN, THREADS_DS_USER_ID,
-//   THREADS_MID, THREADS_IG_DID
+//
+//	THREADS_SESSIONID, THREADS_CSRFTOKEN, THREADS_DS_USER_ID,
+//	THREADS_MID, THREADS_IG_DID
 //
 // Optional:
-//   THREADS_TEST_USERNAME (default: "zuck")  — public account used for lookups
-//   THREADS_TEST_HASHTAG  (default: "golang") — hashtag used for feed test
+//
+//	THREADS_TEST_USERNAME (default: "zuck")  — public account used for lookups
+//	THREADS_TEST_HASHTAG  (default: "golang") — hashtag used for feed test
 //
 // Run with:
-//   go test -tags=integration -v -run TestIntegration_ ./...
+//
+//	go test -tags=integration -v -run TestIntegration_ ./...
 package threads
 
 import (

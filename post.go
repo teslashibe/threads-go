@@ -39,14 +39,14 @@ func (c *Client) CreatePost(ctx context.Context, text string, opts ...PostOption
 	}
 
 	payload := map[string]interface{}{
-		"caption":             text,
-		"publish_mode":        o.publishMode,
-		"text_post_app_info":  buildTextPostAppInfo(o),
-		"upload_id":           strconv.FormatInt(time.Now().UnixNano(), 10),
-		"timezone_offset":     "0",
-		"source_type":         "4",
-		"_uid":                c.auth.UserID,
-		"device_id":           c.auth.DeviceID,
+		"caption":            text,
+		"publish_mode":       o.publishMode,
+		"text_post_app_info": buildTextPostAppInfo(o),
+		"upload_id":          strconv.FormatInt(time.Now().UnixNano(), 10),
+		"timezone_offset":    "0",
+		"source_type":        "4",
+		"_uid":               c.auth.UserID,
+		"device_id":          c.auth.DeviceID,
 	}
 
 	var path string
@@ -116,8 +116,8 @@ func (c *Client) UploadImage(ctx context.Context, path string) (string, error) {
 		return "", fmt.Errorf("%w: building upload request: %v", ErrRequestFailed, err)
 	}
 	uploadParams, _ := json.Marshal(map[string]interface{}{
-		"media_type":     "1",
-		"upload_id":      uploadID,
+		"media_type": "1",
+		"upload_id":  uploadID,
 		"image_compression": map[string]interface{}{
 			"lib_name":    "moz",
 			"lib_version": "3.1.m",
