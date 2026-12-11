@@ -2,7 +2,7 @@ module github.com/teslashibe/threads-go
 
 go 1.25.5
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
